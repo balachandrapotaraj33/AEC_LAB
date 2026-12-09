@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Continuous Probability Distributions — Industry Applications</title>
+<style>
+:root{--bg:#f5f7fb;--surface:#fff;--ink:#182238;--muted:#64718a;--line:#e3e8f1;--blue:#315efb;--blue2:#eaf0ff;--green:#16865b;--red:#d64c55;--amber:#d18b20;--shadow:0 10px 30px rgba(30,48,80,.07)}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,Arial,sans-serif}
+header{background:#fff;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5}.top{max-width:1180px;margin:auto;padding:15px 22px;display:flex;align-items:center;justify-content:space-between;gap:18px}.brand{font-weight:800;letter-spacing:-.4px}.brand span{color:var(--blue)}.top small{color:var(--muted)}
+main{max-width:1180px;margin:34px auto;padding:0 22px 60px}.hero{padding:34px;border-radius:22px;background:linear-gradient(120deg,#172b55,#315efb);color:white;box-shadow:var(--shadow);margin-bottom:24px}.eyebrow{text-transform:uppercase;letter-spacing:1.5px;font-size:11px;font-weight:800;opacity:.8}.hero h1{font-size:clamp(28px,4vw,42px);line-height:1.12;margin:10px 0}.hero p{max-width:720px;color:#e0e8ff;margin:0}.layout{display:grid;grid-template-columns:245px 1fr;gap:22px}.nav,.panel,.card{background:var(--surface);border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow)}.nav{padding:12px;height:max-content;position:sticky;top:85px}.nav button{width:100%;text-align:left;border:0;background:transparent;padding:13px 12px;border-radius:11px;color:var(--muted);font:inherit;cursor:pointer;margin:3px 0}.nav button.active{background:var(--blue2);color:var(--blue);font-weight:750}.nav .num{display:inline-grid;place-items:center;width:25px;height:25px;border-radius:8px;background:#edf0f6;margin-right:8px;font-size:12px}.content{min-width:0}.module{display:none}.module.active{display:block}.intro{padding:24px;margin-bottom:18px}.intro h2{margin:4px 0 7px;font-size:25px}.intro p{margin:0;color:var(--muted)}.tag{display:inline-block;background:var(--blue2);color:var(--blue);font-size:11px;font-weight:800;padding:5px 9px;border-radius:20px;text-transform:uppercase;letter-spacing:.6px}.grid{display:grid;grid-template-columns:minmax(260px,.85fr) minmax(0,1.15fr);gap:18px}.card{padding:21px;margin-bottom:18px}.card h3{margin:0 0 12px;font-size:17px}.problem{color:var(--muted);margin:0}.field{margin:15px 0}.field label{display:flex;justify-content:space-between;gap:12px;font-weight:650;font-size:13px;margin-bottom:6px}.field input{width:100%;padding:10px 11px;border:1px solid #ccd5e4;border-radius:9px;font:inherit;color:var(--ink);background:#fff}.field input:focus{outline:3px solid #dce5ff;border-color:var(--blue)}.hint{font-size:11px;color:var(--muted);margin-top:4px}.formula{background:#f6f8fc;border:1px solid var(--line);padding:12px;border-radius:10px;font-family:Georgia,serif;font-size:17px;overflow-wrap:anywhere}.metrics{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:15px}.metric{background:#f7f9fd;border:1px solid var(--line);border-radius:11px;padding:13px}.metric small{display:block;color:var(--muted);font-size:11px}.metric strong{font-size:22px;letter-spacing:-.5px}.metric em{display:block;color:var(--muted);font-size:11px;font-style:normal}.chart-wrap{width:100%;overflow:hidden}.chart-wrap canvas{width:100%;height:260px;display:block}.interpret{border-left:3px solid var(--green);background:#f0faf5;padding:13px 15px;border-radius:0 10px 10px 0;color:#275c47;margin-top:14px}.warning{display:none;color:#a33b37;background:#fff1f0;border:1px solid #ffd5d2;padding:10px;border-radius:9px;font-size:13px;margin-top:10px}.note{font-size:12px;color:var(--muted)}.actions{display:flex;gap:8px;flex-wrap:wrap}.pill{background:#edf2ff;color:#315efb;padding:5px 9px;border-radius:30px;font-size:11px;font-weight:700}.footer{text-align:center;color:var(--muted);font-size:12px;margin-top:28px}
+@media(max-width:800px){.layout{grid-template-columns:1fr}.nav{position:static;display:grid;grid-template-columns:1fr 1fr 1fr;gap:3px}.nav button{font-size:12px;padding:10px 6px}.nav .num{display:none}.grid{grid-template-columns:1fr}.hero{padding:25px}.top small{display:none}}
+@media(max-width:420px){main{padding:0 13px 40px}.hero{border-radius:0 0 18px 18px;margin-left:-13px;margin-right:-13px}.nav{grid-template-columns:1fr}.metrics{grid-template-columns:1fr 1fr}.metric strong{font-size:19px}}
+</style>
+</head>
+<body>
+<header><div class="top"><div class="brand">Probability<span>Lab</span></div><small>Interactive learning · AIML undergraduate level</small></div></header>
+<main>
+<section class="hero"><div class="eyebrow">Industry applications · Interactive simulator</div><h1>Continuous Probability<br>Distributions</h1><p>Explore how probability models help manufacturing teams, cloud platforms and warehouse operations understand variation and make better decisions.</p></section>
+<div class="layout">
+<nav class="nav" aria-label="Modules">
+<button class="active" data-tab="normal"><span class="num">01</span>Normal distribution</button>
+<button data-tab="exponential"><span class="num">02</span>Exponential distribution</button>
+<button data-tab="clt"><span class="num">03</span>Central limit theorem</button>
+</nav>
+<div class="content">
+<section class="module active" id="normal">
+<div class="panel intro"><span class="tag">Module 01 · Quality control</span><h2>Normal Distribution</h2><p>Manufacturing quality control — check whether shaft diameters meet specification.</p></div>
+<div class="grid">
+<div>
+<div class="card"><h3>Industry problem</h3><p class="problem">A factory produces metal shafts with a target diameter of 10 mm. Small random variations occur during production. Estimate the share of shafts that meet the allowed tolerance.</p></div>
+<div class="card"><h3>Input parameters</h3>
+<div class="field"><label for="mu">Mean diameter μ <span>mm</span></label><input id="mu" type="number" value="10" step=".01"></div>
+<div class="field"><label for="sigma">Standard deviation σ <span>mm</span></label><input id="sigma" type="number" value=".05" min=".0001" step=".005"></div>
+<div class="field"><label for="lower">Lower specification limit <span>mm</span></label><input id="lower" type="number" value="9.9" step=".01"></div>
+<div class="field"><label for="upper">Upper specification limit <span>mm</span></label><input id="upper" type="number" value="10.1" step=".01"></div>
+<div class="field"><label for="xpoint">Selected diameter x <span>mm</span></label><input id="xpoint" type="number" value="10" step=".01"></div>
+<div class="warning" id="normalWarning"></div></div>
+<div class="card"><h3>Mathematical formula</h3><div class="formula">f(x) = 1/(σ√(2π)) · e<sup>−(x−μ)²/(2σ²)</sup></div><p class="note">Interval probabilities are calculated using the normal cumulative distribution function (CDF).</p></div>
+</div>
+<div>
+<div class="card"><h3>Live results</h3><div class="metrics">
+<div class="metric"><small>Density at selected x</small><strong id="density">—</strong><em>per mm</em></div>
+<div class="metric"><small>Within specification</small><strong id="within">—</strong><em>acceptable products</em></div>
+<div class="metric"><small>Below lower limit</small><strong id="below">—</strong><em>undersized</em></div>
+<div class="metric"><small>Above upper limit</small><strong id="above">—</strong><em>oversized</em></div>
+<div class="metric"><small>Expected defective</small><strong id="defective">—</strong><em>below + above limits</em></div>
+</div><div class="interpret" id="normalInterpret">Adjust the inputs to explore the production outcome.</div></div>
+<div class="card"><h3>Dynamic probability density curve</h3><div class="actions"><span class="pill">Green: acceptable</span><span class="pill" style="background:#fff0f0;color:#c44750">Red: defective</span></div><div class="chart-wrap"><canvas id="normalChart" width="760" height="300" aria-label="Normal distribution chart"></canvas></div><p class="note">The shaded areas represent the probability of a shaft being below, within, or above the specification limits.</p></div>
+</div>
+</div>
+</section>
+<section class="module" id="exponential">
+<div class="panel intro"><span class="tag">Module 02 · Cloud systems</span><h2>Exponential Distribution</h2><p>Cloud request inter-arrival time — model the waiting time between incoming requests.</p></div>
+<div class="grid">
+<div>
+<div class="card"><h3>Industry problem</h3><p class="problem">A cloud service receives requests over time. Under a constant-rate Poisson arrival model, the exponential distribution describes the time between consecutive requests.</p></div>
+<div class="card"><h3>Input parameters</h3>
+<div class="field"><label for="lambda">Arrival rate λ <span>requests/minute</span></label><input id="lambda" type="number" min=".001" value="12" step=".5"></div>
+<div class="field"><label for="timeT">Time threshold t <span>seconds</span></label><input id="timeT" type="number" min="0" value="5" step=".5"></div>
+<div class="field"><label for="timeT1">First time t₁ <span>seconds</span></label><input id="timeT1" type="number" min="0" value="3" step=".5"></div>
+<div class="field"><label for="timeT2">Second time t₂ <span>seconds (≥ t₁)</span></label><input id="timeT2" type="number" min="0" value="8" step=".5"></div>
+<div class="warning" id="expWarning"></div></div>
+<div class="card"><h3>Mathematical formulas</h3><div class="formula">f(t) = λe<sup>−λt</sup> &nbsp; and &nbsp; F(t) = 1 − e<sup>−λt</sup></div><p class="note">Convert λ from requests/minute to requests/second before using time in seconds.</p></div>
+</div>
+<div>
+<div class="card"><h3>Live results</h3><div class="metrics">
+<div class="metric"><small>Mean inter-arrival time</small><strong id="meanExp">—</strong><em>seconds</em></div>
+<div class="metric"><small>Variance</small><strong id="varianceExp">—</strong><em>seconds²</em></div>
+<div class="metric"><small>P(T ≤ t)</small><strong id="lessExp">—</strong><em>within threshold</em></div>
+<div class="metric"><small>P(T &gt; t)</small><strong id="moreExp">—</strong><em>exceeds threshold</em></div>
+<div class="metric"><small>P(T &gt; t₂ | T &gt; t₁)</small><strong id="memoryless">—</strong><em>conditional probability</em></div>
+</div><div class="interpret" id="expInterpret">Adjust the inputs to explore request arrival timing.</div></div>
+<div class="card"><h3>Exponential probability density curve</h3><div class="chart-wrap"><canvas id="expChart" width="760" height="300" aria-label="Exponential distribution chart"></canvas></div><p class="note">The shaded area to the left of t is P(T ≤ t); the remaining tail is P(T &gt; t).</p></div>
+<div class="card"><h3>Remember: memoryless property</h3><p class="problem">For an exponential waiting time, the probability of waiting at least another interval does not depend on how long you have already waited. In this module, the conditional probability is calculated as e<sup>−λ(t₂−t₁)</sup>.</p><p class="note">This model assumes a constant-rate Poisson arrival process. Inter-arrival time is the time between requests; it is not the same as server response time.</p></div>
+</div>
+</div>
+</section>
+<section class="module" id="clt">
+<div class="panel intro"><span class="tag">Module 03 · Warehouse operations</span><h2>Central Limit Theorem</h2><p>Warehouse processing time — understand how averages become more predictable as sample size grows.</p></div>
+<div class="grid">
+<div>
+<div class="card"><h3>Industry problem</h3><p class="problem">A warehouse tracks the time needed to process an order. Individual order times vary. The Central Limit Theorem (CLT) says that, under suitable conditions, the distribution of the sample mean becomes approximately normal as sample size increases.</p></div>
+<div class="card"><h3>Illustrative input parameters</h3>
+<div class="field"><label for="cltMean">Population mean μ <span>minutes</span></label><input id="cltMean" type="number" value="30" step="1"></div>
+<div class="field"><label for="cltSd">Population standard deviation σ <span>minutes</span></label><input id="cltSd" type="number" value="12" min=".001" step="1"></div>
+<div class="field"><label for="sampleN">Sample size n <span>orders</span></label><input id="sampleN" type="number" value="36" min="1" max="10000" step="1"></div>
+<div class="field"><label for="targetMean">Sample-mean threshold <span>minutes</span></label><input id="targetMean" type="number" value="33" step="1"></div>
+<div class="warning" id="cltWarning"></div></div>
+<div class="card"><h3>Mathematical formulas</h3><div class="formula">μ<sub>x̄</sub> = μ<br>σ<sub>x̄</sub> = σ / √n<br>Z = (x̄ − μ) / (σ / √n)</div><p class="note">Illustrative model: calculations use the normal approximation for the sample mean.</p></div>
+</div>
+<div>
+<div class="card"><h3>Live results</h3><div class="metrics">
+<div class="metric"><small>Mean of sample mean</small><strong id="cltMeanOut">—</strong><em>minutes</em></div>
+<div class="metric"><small>Standard error</small><strong id="seOut">—</strong><em>minutes</em></div>
+<div class="metric"><small>Z-score</small><strong id="zOut">—</strong><em>standard deviations</em></div>
+<div class="metric"><small>P(sample mean ≤ threshold)</small><strong id="cltProb">—</strong><em>normal approximation</em></div>
+</div><div class="interpret" id="cltInterpret">Change the sample size to see how the standard error changes.</div></div>
+<div class="card"><h3>Sampling distribution of the sample mean</h3><div class="chart-wrap"><canvas id="cltChart" width="760" height="300" aria-label="Sampling distribution chart"></canvas></div><p class="note">The curve is the normal approximation for the sample mean. The dashed line marks your selected threshold.</p></div>
+<div class="card"><h3>What does the CLT tell us?</h3><p class="problem">The standard error is σ/√n. As the sample size increases, the spread of sample averages decreases, even though the average remains μ. This helps warehouse managers reason about average processing times using samples.</p></div>
+</div>
+</div>
+</section>
+</div>
+</div>
+<div class="footer">ProbabilityLab · Educational simulator · Values are illustrative, not operational forecasts.</div>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+document.querySelectorAll('.nav button').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('.nav button').forEach(x=>x.classList.toggle('active',x===b));document.querySelectorAll('.module').forEach(x=>x.classList.toggle('active',x.id===b.dataset.tab));setTimeout(drawAll,30)}));
+const erf=x=>{const s=x<0?-1:1;x=Math.abs(x);const t=1/(1+0.3275911*x);const y=1-(((((1.061405429*t-1.453152027)*t)+1.421413741)*t-0.284496736)*t+0.254829592)*t*Math.exp(-x*x);return s*y};
+const cdf=(x,mu=0,sd=1)=>.5*(1+erf((x-mu)/(sd*Math.SQRT2)));
+const pdf=(x,mu,sd)=>Math.exp(-.5*((x-mu)/sd)**2)/(sd*Math.sqrt(2*Math.PI));
+const pct=x=>(100*x).toFixed(3)+'%';
+const fmt=(x,d=4)=>Number.isFinite(x)?x.toFixed(d):'—';
+function setupCanvas(id){const c=$(id),ctx=c.getContext('2d'),w=c.width,h=c.height;ctx.clearRect(0,0,w,h);return{c,ctx,w,h,L:48,R:18,T:18,B:34,plotW:w-66,plotH:h-52}}
+function axes(o,xLabel='Value',yLabel='Density'){const{ctx,w,h,L,R,T,B,plotW,plotH}=o;ctx.strokeStyle='#cbd4e2';ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(L,T);ctx.lineTo(L,h-B);ctx.lineTo(w-R,h-B);ctx.stroke();ctx.fillStyle='#718098';ctx.font='11px Arial';ctx.fillText(yLabel,5,13);ctx.fillText(xLabel,w-95,h-8)}
+function curve(o,fn,xmin,xmax,ymax,fillFn=null,color='#315efb',dash=false){const{ctx,L,T,plotW,plotH,h,B}=o;const X=x=>L+(x-xmin)/(xmax-xmin)*plotW,Y=y=>T+plotH-(y/ymax)*plotH;
+ if(fillFn){ctx.beginPath();ctx.moveTo(X(xmin),Y(0));for(let i=0;i<=400;i++){let x=xmin+(xmax-xmin)*i/400;if(fillFn(x))ctx.lineTo(X(x),Y(fn(x)));else ctx.lineTo(X(x),Y(0))}ctx.lineTo(X(xmax),Y(0));ctx.closePath();ctx.fillStyle=fillFn.color||'rgba(22,134,91,.18)';ctx.fill()}
+ ctx.beginPath();for(let i=0;i<=500;i++){let x=xmin+(xmax-xmin)*i/500,y=fn(x);if(i===0)ctx.moveTo(X(x),Y(y));else ctx.lineTo(X(x),Y(y))}ctx.strokeStyle=color;ctx.lineWidth=2.5;ctx.setLineDash(dash?[6,5]:[]);ctx.stroke();ctx.setLineDash([]);return{X,Y};}
+function normalUpdate(){let mu=+$('mu').value,sd=+$('sigma').value,lo=+$('lower').value,hi=+$('upper').value,x=+$('xpoint').value,warn=$('normalWarning');if(![mu,sd,lo,hi,x].every(Number.isFinite)||sd<=0||lo>=hi){warn.style.display='block';warn.textContent='Enter valid numbers. Standard deviation must be positive and lower limit must be less than upper limit.';return}warn.style.display='none';
+ let pLo=cdf(lo,mu,sd),pHi=1-cdf(hi,mu,sd),inside=1-pLo-pHi,def=pLo+pHi;
+ $('density').textContent=fmt(pdf(x,mu,sd),3);$('within').textContent=pct(inside);$('below').textContent=pct(pLo);$('above').textContent=pct(pHi);$('defective').textContent=pct(def);
+ $('normalInterpret').textContent=`Approximately ${(inside*100).toFixed(2)}% of shafts are expected to meet the specification. About ${(def*100).toFixed(2)}% may be defective, assuming shaft diameters follow this normal model.`;
+ let min=Math.min(mu-4*sd,lo-1.2*sd),max=Math.max(mu+4*sd,hi+1.2*sd),o=setupCanvas('normalChart'),ymax=pdf(mu,mu,sd)*1.18;axes(o,'Diameter (mm)');let f=v=>pdf(v,mu,sd);let a=curve(o,f,min,max,ymax,Object.assign(v=>v>=lo&&v<=hi,{color:'rgba(22,134,91,.22)'}),'#315efb');curve(o,f,min,max,ymax,Object.assign(v=>v<lo||v>hi,{color:'rgba(214,76,85,.18)'}),'#315efb');[lo,hi].forEach(v=>{o.ctx.strokeStyle='#d64c55';o.ctx.setLineDash([5,4]);o.ctx.beginPath();o.ctx.moveTo(a.X(v),o.T);o.ctx.lineTo(a.X(v),o.h-o.B);o.ctx.stroke();o.ctx.setLineDash([])});o.ctx.fillStyle='#64718a';o.ctx.fillText('Lower limit',Math.max(48,a.X(lo)-35),o.h-9);o.ctx.fillText('Upper limit',Math.min(o.w-85,a.X(hi)-35),o.h-9)}
+function expUpdate(){let rate=+$('lambda').value,t=+$('timeT').value,t1=+$('timeT1').value,t2=+$('timeT2').value,warn=$('expWarning');if(![rate,t,t1,t2].every(Number.isFinite)||rate<=0||t<0||t1<0||t2<t1){warn.style.display='block';warn.textContent='Arrival rate must be positive, times cannot be negative, and t₂ must be greater than or equal to t₁.';return}warn.style.display='none';let l=rate/60,mean=1/l,variance=1/(l*l),less=1-Math.exp(-l*t),more=Math.exp(-l*t),conditional=Math.exp(-l*(t2-t1));
+ $('meanExp').textContent=fmt(mean,3);$('varianceExp').textContent=fmt(variance,3);$('lessExp').textContent=pct(less);$('moreExp').textContent=pct(more);$('memoryless').textContent=pct(conditional);$('expInterpret').textContent=`At ${rate} requests per minute, the average gap between requests is ${mean.toFixed(2)} seconds. The chance the next gap is at most ${t} seconds is ${(less*100).toFixed(2)}%.`;
+ let max=Math.max(3/l,t*1.5,1),o=setupCanvas('expChart'),ymax=l*1.12,f=x=>l*Math.exp(-l*x);axes(o,'Inter-arrival time (seconds)');let a=curve(o,f,0,max,ymax,Object.assign(x=>x<=t,{color:'rgba(49,94,251,.18)'}),'#315efb');o.ctx.strokeStyle='#d18b20';o.ctx.setLineDash([5,4]);o.ctx.beginPath();o.ctx.moveTo(a.X(t),o.T);o.ctx.lineTo(a.X(t),o.h-o.B);o.ctx.stroke();o.ctx.setLineDash([])}
+function cltUpdate(){let mu=+$('cltMean').value,sd=+$('cltSd').value,n=+$('sampleN').value,x=+$('targetMean').value,warn=$('cltWarning');if(![mu,sd,n,x].every(Number.isFinite)||sd<=0||!Number.isInteger(n)||n<1||n>10000){warn.style.display='block';warn.textContent='Enter valid values. Standard deviation and sample size must be positive; sample size must be a whole number up to 10,000.';return}warn.style.display='none';let se=sd/Math.sqrt(n),z=(x-mu)/se,p=cdf(x,mu,se);$('cltMeanOut').textContent=fmt(mu,2);$('seOut').textContent=fmt(se,3);$('zOut').textContent=fmt(z,3);$('cltProb').textContent=pct(p);$('cltInterpret').textContent=`For samples of ${n} orders, the sample mean has an expected value of ${mu} minutes and standard error ${se.toFixed(2)} minutes. The model estimates a ${(p*100).toFixed(2)}% chance that the sample mean is at or below ${x} minutes.`;
+ let min=mu-4.2*se,max=mu+4.2*se,o=setupCanvas('cltChart'),ymax=pdf(mu,mu,se)*1.15,f=v=>pdf(v,mu,se);axes(o,'Sample mean (minutes)');let a=curve(o,f,min,max,ymax,Object.assign(v=>v<=x,{color:'rgba(49,94,251,.18)'}),'#315efb');o.ctx.strokeStyle='#d18b20';o.ctx.setLineDash([5,4]);o.ctx.beginPath();o.ctx.moveTo(a.X(x),o.T);o.ctx.lineTo(a.X(x),o.h-o.B);o.ctx.stroke();o.ctx.setLineDash([])}
+function drawAll(){normalUpdate();expUpdate();cltUpdate()}
+['mu','sigma','lower','upper','xpoint'].forEach(id=>$(id).addEventListener('input',normalUpdate));
+['lambda','timeT','timeT1','timeT2'].forEach(id=>$(id).addEventListener('input',expUpdate));
+['cltMean','cltSd','sampleN','targetMean'].forEach(id=>$(id).addEventListener('input',cltUpdate));
+drawAll();window.addEventListener('resize',drawAll);
+</script>
+</body>
+</html>
